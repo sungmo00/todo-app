@@ -1,0 +1,224 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f0f4ff;
+  --surface: #ffffff;
+  --card: #e8f0fe;
+  --accent: #f472b6;
+  --accent2: #a78bfa;
+  --text: #374151;
+  --text-dim: #9ca3af;
+  --done: #d1d5db;
+  --radius: 12px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Input */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+#new-todo {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 2px solid #e5e7eb;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+#new-todo:focus {
+  border-color: var(--accent);
+}
+
+#new-todo::placeholder { color: var(--text-dim); }
+
+button.add-btn {
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  border: none;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  line-height: 1;
+}
+
+button.add-btn:hover { opacity: 0.88; }
+button.add-btn:active { transform: scale(0.96); }
+
+/* Filters */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-btn {
+  flex: 1;
+  padding: 9px 0;
+  border-radius: var(--radius);
+  border: 2px solid #e5e7eb;
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.04em;
+}
+
+.filter-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(244, 114, 182, 0.1);
+}
+
+/* List */
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  animation: slideIn 0.2s ease;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.todo-item:hover { border-color: var(--accent2); box-shadow: 0 4px 14px rgba(167,139,250,0.18); }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Checkbox */
+.check-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  color: #fff;
+  font-size: 0.75rem;
+}
+
+.todo-item.done .check-btn {
+  background: var(--accent);
+}
+
+/* Text */
+.todo-text {
+  flex: 1;
+  font-size: 0.97rem;
+  word-break: break-word;
+  transition: color 0.2s;
+}
+
+.todo-item.done .todo-text {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+/* Edit mode */
+.todo-text[contenteditable="true"] {
+  outline: none;
+  border-bottom: 1px dashed var(--accent);
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Delete */
+.del-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+  padding: 4px;
+  line-height: 1;
+}
+
+.todo-item:hover .del-btn { opacity: 1; }
+.del-btn:hover { color: var(--accent); }
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 0 4px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.clear-btn:hover { color: var(--accent); }
+
+.empty-msg {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 32px 0;
+  font-size: 0.9rem;
+}
